@@ -1,6 +1,7 @@
 import app from "./app";
 import { initDB } from "./config/db";
 import env from "./config/env";
+import globalErrorHandler from "./middleware/error.middleware";
 
 const main = ()=>{
     app.listen(env.port, () => {
@@ -8,6 +9,7 @@ const main = ()=>{
     })
 
     initDB();
+
 }
 
 main();
