@@ -4,20 +4,23 @@ import { authService } from './auth.service';
 import sendResponse from '../../utils/sendResponse';
 
 const signUpUser = async(req:Request, res:Response)=>{
-    try{
-        const result = await authService.signUpUserIntoDB(req.body)
+    if(!req.body){
+        throw new AppError(400, "Bad request");
+    }
+    const result = await authService.signUpUserIntoDB(req.body)
         sendResponse(res, {
             statusCode: 201,
             success: true,
             message: "User registered successfully",
             data: result
         })
-    }catch(error:any){
-        throw new AppError(500, error.message)
-    }
 }
 
 const loginUser = async(req:Request, res:Response)=>{
+    if(!req.body){
+        throw new AppError(400, "Bad request");
+    }
+    
     const result = await authService.loginUserIntoDB(req.body)
 
     sendResponse(res, {

@@ -15,7 +15,7 @@ const signUpUserIntoDB = async (payload: IUserSignUp) => {
     
     const approveRoles = ["attendee", "organizer"];
     if (role && !approveRoles.includes(role)) {
-        throw new AppError(400, "Validation failure!");
+        throw new AppError(400, "Bad request");
     }
     
     const existUser = await pool.query(
@@ -32,7 +32,7 @@ const signUpUserIntoDB = async (payload: IUserSignUp) => {
     const result = await pool.query(
         `INSERT INTO users(name, email, password, role)
          VALUES($1, $2, $3, COALESCE($4, 'attendee'))
-         RETURNING id, name, email, role`,
+         RETURNING id, name, email, role, created_at, updated_at`,
         [name, email, hashPassword, role]
     );
 
@@ -41,6 +41,10 @@ const signUpUserIntoDB = async (payload: IUserSignUp) => {
 
 const loginUserIntoDB = async (payload : IUserLogIn) =>{
     const { email, password } = payload;
+
+    if (!email || !password) {
+        throw new AppError(400, "Bad request");
+    }
 
     const user = await pool.query(
         `SELECT * FROM users WHERE email = $1`,
@@ -54,17 +58,15 @@ const loginUserIntoDB = async (payload : IUserLogIn) =>{
     const matchedPassword = await bcrypt.compare(password, user?.rows[0]?.password)
 
     if(!matchedPassword){
-        throw new AppError(400,"Invalid email or password")
+        throw new AppError(401,"Invalid email or password")
     }
 
     const jwtPayload = {
         id: user.rows[0].id,
-        name: user.rows[0].name,
-        email: user.rows[0].email,
         role : user.rows[0].role
     }
 
-    const accessToken = jwt.sign(jwtPayload, env.jwt_secret as string, {expiresIn: "7d"})
+    const accessToken = jwt.sign(jwtPayload, env.jwt_secret as string, {expiresIn: env.jwt_expire_in});
 
     const currentUser = {
         id: user.rows[0].id,
