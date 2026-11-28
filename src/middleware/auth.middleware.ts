@@ -38,9 +38,6 @@ const auth = (...roles:Roles[])=>{
             throw new AppError(404, "User does not exist");
         }
 
-        console.log(roles)
-        console.log(currentUser.rows[0].role)
-
         if(roles.length > 0 && !roles.includes(currentUser.rows[0].role)){
             throw new AppError(403, "Forbidden access")
         }

@@ -1,14 +1,13 @@
-import {Pool} from 'pg';
-import env from './env';
+import { Pool } from "pg";
+import env from "./env";
 
 export const pool = new Pool({
-    connectionString : env.connection_string
-})
+  connectionString: env.connection_string,
+});
 
-
-export const initDB = async()=>{
-    try{
-        await pool.query(`
+export const initDB = async () => {
+  try {
+    await pool.query(`
             CREATE TABLE IF NOT EXISTS users (
                 id SERIAL PRIMARY KEY,
                 name VARCHAR(255) NOT NULL,
@@ -20,9 +19,25 @@ export const initDB = async()=>{
             );
         `);
 
-        console.log("Database Connected Successfully.")
+    await pool.query(`
+            CREATE TABLE IF NOT EXISTS events (
+                id SERIAL PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL,
+                category VARCHAR(255) NOT NULL,
+                date TIMESTAMPTZ NOT NULL,
+                location TEXT NOT NULL,
+                total_seats INT NOT NULL CHECK(total_seats > 0),
+                available_seats INT NOT NULL CHECK(available_seats >= 0 AND available_seats <= total_seats),
+                price DECIMAL(10, 2) NOT NULL CHECK(price >= 0),
+                organizer_id INT NOT NULL REFERENCES users(id),
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+        `);
 
-    }catch(err){
-        console.log(err)
-    }
-}
+    console.log("Database Connected Successfully.");
+  } catch (err) {
+    console.log(err);
+  }
+};
