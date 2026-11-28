@@ -10,12 +10,12 @@ const signUpUserIntoDB = async (payload: IUserSignUp) => {
     const { name, email, password, role } = payload;
 
     if (!name || !email || !password) {
-        throw new AppError(400, "Bad request");
+        throw new AppError(400, "Invalid Input");
     }
     
     const approveRoles = ["attendee", "organizer"];
     if (role && !approveRoles.includes(role)) {
-        throw new AppError(400, "Bad request");
+        throw new AppError(400, "Invalid Input");
     }
     
     const existUser = await pool.query(
@@ -43,7 +43,7 @@ const loginUserIntoDB = async (payload : IUserLogIn) =>{
     const { email, password } = payload;
 
     if (!email || !password) {
-        throw new AppError(400, "Bad request");
+        throw new AppError(400, "Bad request");;
     }
 
     const user = await pool.query(

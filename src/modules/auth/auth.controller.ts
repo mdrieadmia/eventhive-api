@@ -5,7 +5,7 @@ import sendResponse from '../../utils/sendResponse';
 
 const signUpUser = async(req:Request, res:Response)=>{
     if(!req.body){
-        throw new AppError(400, "Bad request");
+        throw new AppError(400, "Invalid Input");
     }
     const result = await authService.signUpUserIntoDB(req.body)
         sendResponse(res, {
@@ -18,9 +18,9 @@ const signUpUser = async(req:Request, res:Response)=>{
 
 const loginUser = async(req:Request, res:Response)=>{
     if(!req.body){
-        throw new AppError(400, "Bad request");
+        throw new AppError(400, "Invalid Input");
     }
-    
+
     const result = await authService.loginUserIntoDB(req.body)
 
     sendResponse(res, {
