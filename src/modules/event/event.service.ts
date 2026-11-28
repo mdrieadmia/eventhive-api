@@ -7,7 +7,6 @@ const createEventInDB = async (payload:ICreateEvent, organizer_id : number)=>{
     if(!title || !description || !category || !date || !location || !total_seats || !price){
         throw new AppError(400, "Invalid Input")
     }
-    console.log(title, description, category, date, location, total_seats, price, organizer_id)
    
     const result = await pool.query(`
         INSERT INTO events(title, description, category, date, location, total_seats, available_seats, price, organizer_id)
@@ -19,12 +18,37 @@ const createEventInDB = async (payload:ICreateEvent, organizer_id : number)=>{
 
 const getAllEventFromDB = async()=>{
     const result = await pool.query(`
-        SELECT * FROM events;
-    `)
+        SELECT * FROM events
+    `);
     return result.rows;
+}
+
+const getSingleEventFromDB = async(id:number)=>{
+
+    const event = await pool.query(`
+        SELECT * FROM events WHERE id = $1
+    `, [id])
+    
+    if(event.rowCount === 0){
+        throw new AppError(404, "Event not found")
+    }
+
+    const organizer = await pool.query(`
+        SELECT id, name, email FROM users WHERE id = $1
+    `, [event.rows[0].organizer_id])
+
+    const { created_at, updated_at, ...others } = event.rows[0];
+
+    return {
+        ...others,
+        organizer: organizer.rows[0],
+        created_at,
+        updated_at,
+    };
 }
 
 export const eventService = {
     createEventInDB,
-    getAllEventFromDB
+    getAllEventFromDB,
+    getSingleEventFromDB
 }
