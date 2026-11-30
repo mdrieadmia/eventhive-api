@@ -4,7 +4,7 @@ import type { ICreateEvent } from "./event.interface";
 
 const createEventInDB = async (payload:ICreateEvent, organizer_id : number)=>{
     const {title, description, category, date, location, total_seats, price} = payload;
-    if(!title || !description || !category || !date || !location || !total_seats || !price){
+    if(!title || !description || !category || !date || !location || !total_seats || typeof price !== "number" || price < 0){
         throw new AppError(400, "Invalid Input")
     }
    
@@ -18,7 +18,7 @@ const createEventInDB = async (payload:ICreateEvent, organizer_id : number)=>{
 
 const getAllEventFromDB = async()=>{
     const result = await pool.query(`
-        SELECT * FROM events
+        SELECT * FROM events ORDER BY created_at DESC
     `);
     return result.rows;
 }

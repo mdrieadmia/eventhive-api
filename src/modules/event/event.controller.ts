@@ -17,9 +17,9 @@ const createEvent = async(req:Request, res:Response)=>{
 const getAllEvent = async(req:Request, res:Response) =>{
     const result = await eventService.getAllEventFromDB();
     sendResponse(res, {
-        statusCode : 200,
+        statusCode : 201,
         success : true,
-        message: "Events retrieved successfully",
+        message: "Event retrieved successfully",
         data: result
     })
 }
