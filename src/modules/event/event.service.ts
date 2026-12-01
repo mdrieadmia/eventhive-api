@@ -16,12 +16,17 @@ const createEventInDB = async (payload:ICreateEvent, organizer_id : number)=>{
     return result.rows[0];
 }
 
-const getAllEventFromDB = async()=>{
-    const result = await pool.query(`
-        SELECT * FROM events ORDER BY created_at DESC
-    `);
+const getAllEventFromDB = async (search: string) => {
+  if (search) {
+    const result = await pool.query(
+      `SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1 ORDER BY created_at DESC`,
+      [`%${search}%`]
+    );
     return result.rows;
-}
+  }
+  const result = await pool.query(`SELECT * FROM events ORDER BY created_at DESC`)
+  return result.rows;
+};
 
 const getSingleEventFromDB = async(id:number)=>{
 

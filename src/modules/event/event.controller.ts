@@ -15,7 +15,8 @@ const createEvent = async(req:Request, res:Response)=>{
 }
 
 const getAllEvent = async(req:Request, res:Response) =>{
-    const result = await eventService.getAllEventFromDB();
+    const search = typeof req.query.search === "string" ? req.query.search.trim() : "";
+    const result = await eventService.getAllEventFromDB(search);
     sendResponse(res, {
         statusCode : 200,
         success : true,
