@@ -9,7 +9,7 @@ const createEvent = async(req:Request, res:Response)=>{
     sendResponse(res, {
         statusCode : 201,
         success : true,
-        message: "Events retrieved successfully",
+        message: "Events created successfully",
         data: result
     })
 }
@@ -19,7 +19,7 @@ const getAllEvent = async(req:Request, res:Response) =>{
     sendResponse(res, {
         statusCode : 200,
         success : true,
-        message: "Event retrieved successfully",
+        message: "Events retrieved successfully",
         data: result
     })
 }
