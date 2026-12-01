@@ -2,12 +2,12 @@ import app from "./app";
 import { initDB } from "./config/db";
 import env from "./config/env";
 
-const main = ()=>{
-    initDB();
+initDB();
 
-    app.listen(env.port, () => {
-        console.log(`The Exporess Server Is Running On PORT: ${env.port}`);
-    })
+if (!process.env.VERCEL) {
+  app.listen(env.port, () => {
+    console.log(`Server is running on port ${env.port}`);
+  });
 }
 
-main();
+export default app;

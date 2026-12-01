@@ -4,7 +4,7 @@ export default defineConfig({
   entry: ["src/server.ts"],
   format: ["esm"], // Keep this as ESM
   target: "esnext",
-  outDir: "dist",
+  outDir: "api",
   clean: true,
   bundle: true,
   splitting: false,
