@@ -8,8 +8,6 @@ class AppError extends Error {
         super(message);
         this.statusCode = statusCode;
         this.name = "AppError";
-        this.errors = errors;
-        Error.captureStackTrace(this, this.constructor);
     }
 }
 
