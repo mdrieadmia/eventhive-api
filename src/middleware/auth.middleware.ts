@@ -35,7 +35,7 @@ const auth = (...roles:Roles[])=>{
         );
 
         if(currentUser.rowCount === 0){
-            throw new AppError(404, "User does not exist");
+            throw new AppError(401, "User does not exist");
         }
 
         if(roles.length > 0 && !roles.includes(currentUser.rows[0].role)){
