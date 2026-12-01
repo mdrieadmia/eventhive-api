@@ -7,9 +7,9 @@ import AppError from '../../utils/appError';
 const createEvent = async(req:Request, res:Response)=>{
     const result = await eventService.createEventInDB(req.body, req.user.id)
     sendResponse(res, {
-        statusCode : 200,
+        statusCode : 201,
         success : true,
-        message: "Event created successfully",
+        message: "Events retrieved successfully",
         data: result
     })
 }
@@ -17,7 +17,7 @@ const createEvent = async(req:Request, res:Response)=>{
 const getAllEvent = async(req:Request, res:Response) =>{
     const result = await eventService.getAllEventFromDB();
     sendResponse(res, {
-        statusCode : 201,
+        statusCode : 200,
         success : true,
         message: "Event retrieved successfully",
         data: result
@@ -33,8 +33,38 @@ const getSingleEvent = async(req:Request, res:Response) =>{
     sendResponse(res, {
         statusCode : 200,
         success : true,
-        message: "Events retrieved successfully",
+        message: "Event retrieved successfully",
         data: result
+    })
+}
+
+const updateEvent = async(req:Request, res:Response) =>{
+    const id : number = Number(req.params.id) ;
+    if (!Number.isInteger(id) || id <= 0) {
+        throw new AppError(400, "Invalid id");
+    }
+
+    const result = await eventService.updateEventIntoDB(id, req.user.id, req.body ?? {});
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message: "Event updated successfully",
+        data: result
+    })
+}
+
+const deleteEvent = async(req:Request, res:Response) =>{
+    const id : number = Number(req.params.id) ;
+    if (!Number.isInteger(id) || id <= 0) {
+        throw new AppError(400, "Invalid id");
+    }
+
+    const result = await eventService.deleteEventFromDB(id, req.user.id);
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message: "Event deleted successfully",
+        data: null
     })
 }
 
@@ -42,4 +72,5 @@ export const eventController = {
     createEvent,
     getAllEvent,
     getSingleEvent,
+    updateEvent,
 };
