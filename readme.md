@@ -6,7 +6,7 @@ A REST API for an event and ticket booking platform. Organizers can create and m
  
 - Live API: https://eventhive-api-kappa.vercel.app
 - GitHub Repository: https://github.com/mdrieadmia/eventhive-api
-- Interview Video: 
+- Interview Video: https://drive.google.com/file/d/1xTpdt1fTwUDx1jWA8qHu32__d7qyZ-wY/view
 ## Features
  
 - JWT authentication with bcrypt password hashing
