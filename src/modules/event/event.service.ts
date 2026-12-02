@@ -4,8 +4,8 @@ import type { ICreateEvent } from "./event.interface";
 
 const createEventInDB = async (payload:ICreateEvent, organizer_id : number)=>{
     const {title, description, category, date, location, total_seats, price} = payload;
-    if(!title || !description || !category || !date || !location || !total_seats || typeof price !== "number" || price < 0){
-        throw new AppError(400, "Invalid Input")
+    if (typeof title !== "string" || !title.trim() || typeof description !== "string" || !description.trim() || typeof category !== "string" || !category.trim() || typeof location !== "string" || !location.trim() || isNaN(new Date(date).getTime()) || !Number.isInteger(total_seats) ||total_seats <= 0 || typeof price !== "number" || price < 0) {
+        throw new AppError(400, "Validation Error");
     }
    
     const result = await pool.query(`

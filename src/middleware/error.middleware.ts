@@ -10,6 +10,10 @@ const globalErrorHandler = (err: Error | AppError, req: Request, res: Response, 
         message = err.message;
     }
 
+    if ((err as any).type === "entity.parse.failed") { 
+        statusCode = 400; message = "Invalid JSON body"; 
+    }
+
     res.status(statusCode).json({
         success: false,
         message,
